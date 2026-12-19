@@ -115,6 +115,84 @@ public class VistaConsola {
 
         } while (opcion != 0);
     }
+        // Calcular Factura Total
+    private void calcularFacturaTotal() {
+        double Facturatotal = controlador.calcularFacturaTotal();
+        System.out.println("Tu factura total es de " + Facturatotal + " €");
+    }
+
+    // Añadir Consulta
+    private void añadirConsulta() {
+
+        System.out.println("\n---- NUEVA CONSULTA ----");
+        LocalDate fechaConsulta = leerFecha();
+        int id = leerEntero("ID                  :");
+        double importe = leerDecimal("Importe                :");
+
+        String chip = leerTexto("Chip de la mascota: ");
+        Mascota mascota = controlador.buscarPorChip(chip);
+
+        String motivo = leerTexto("Motivo                 :");
+
+        if (controlador.añadirConsulta(fechaConsulta, id, importe, mascota, motivo)) {
+
+            System.out.println("\nConsulta registrada correctamente");
+
+        } else {
+            System.out.println("\nNo se ha podido registrar la consulta.");
+        }
+    }
+
+    // Buscar Consultas por Chip
+    private void buscarporChipConsultas() {
+        listarMascotas();
+        String chip = leerTexto("Chip: ");
+        List<Consulta> consultas = controlador.buscarporChipConsultas(chip);
+        if (!consultas.isEmpty()) {
+            mostrarTablaConsulta(consultas);
+        } else {
+            System.out.println("\nNo se han encontrado consultas para ese chip.");
+        }
+    }
+    // Añadir Propietario
+
+    private void añadirPropietario() {
+        System.out.println("\n---- NUEVO PROPIETARIO ----");
+
+        String nombre = leerTexto("Nombre                    : ");
+        String dni = leerTexto("DNI                  : ");
+        String telefono = leerTexto("Teléfono                 : ");
+
+        String dniUpper = dni.trim().toUpperCase();
+        if (controlador.añadirPropietario(nombre, dniUpper, telefono)) {
+
+            System.out.println("\n Propietario registrado correctamente");
+
+        } else {
+            System.out.println("""
+                    ---------------------------------------------------------
+                    Ha habido un problema al registrar al propietario. Revise:
+
+                    - El nombre no debe estar vacío.
+                    - El DNI no debe estar vacío.
+                    - El Teléfono no debe estar vacío.
+                    ---------------------------------------------------------
+                    """);
+        }
+    }
+
+    // Eliminar Mascotas
+    private void eliminarMascota() {
+        listarMascotas();
+        String chip = leerTexto("Chip de la mascota que quiere eliminar:   ");
+
+        if (controlador.eliminarMascota(chip)) {
+            System.out.println("Mascota eliminado con éxito");
+        } else {
+            System.out.println("No se ha podido eliminar la mascota");
+        }
+    }
+
 
     // Cambiar Estado Mascotas
     private boolean cambiarEstadMascotas() {
