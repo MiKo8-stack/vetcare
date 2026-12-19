@@ -1,4 +1,4 @@
-package vetcare.domain;
+package vetcare.model;
 
 import java.time.LocalDate;
 
@@ -13,8 +13,11 @@ public final class Mascota {
     private final String nombre;
     private final String especie;
     private final LocalDate fechaNacimiento;
+    private final EstadoMascota estadoMascota;
+    private final Propietario propietario;
 
-    public Mascota(String chip, String nombre, String especie, LocalDate fechaNacimiento) {
+    public Mascota(String chip, String nombre, String especie, LocalDate fechaNacimiento, EstadoMascota estadoMascota,
+            Propietario propietario) {
         if (chip == null || chip.trim().isEmpty()) {
             throw new IllegalArgumentException("El chip no puede ser nulo o vacío.");
         }
@@ -23,15 +26,10 @@ public final class Mascota {
         }
         this.chip = chip;
         this.nombre = nombre;
-        if (especie == null || especie.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "La especie no puede ser nula o vacía,debe ser una especie válida, ya que no se puede identificar sin ella  .");
-        }
         this.especie = especie;
-        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("La fecha de nacimiento no puede ser nula ni estar en el futuro.");
-        }
         this.fechaNacimiento = fechaNacimiento;
+        this.estadoMascota = estadoMascota;
+        this.propietario = propietario;
     }
 
     public String getChip() {
@@ -50,12 +48,28 @@ public final class Mascota {
         return fechaNacimiento;
     }
 
+    public EstadoMascota getEstadoMascota() {
+        return estadoMascota;
+    }
+
+    public Propietario getPropietario() {
+        return propietario;
+    }
+    public final Mascota conEstado(EstadoMascota nuevoEstado){
+        return new Mascota(chip, nombre, especie, fechaNacimiento, nuevoEstado, propietario);
+    }
+
+    @Override
     public String toString() {
-        return "Mascota{" +
-                "chip='" + chip + '\'' +
-                ", nombre='" + nombre + '\'' +
-                ", especie='" + especie + '\'' +
-                ", fechaNacimiento=" + fechaNacimiento +
-                '}';
+        StringBuilder sb = new StringBuilder();
+        sb.append("Mascota{");
+        sb.append("chip=").append(chip);
+        sb.append(", nombre=").append(nombre);
+        sb.append(", especie=").append(especie);
+        sb.append(", fechaNacimiento=").append(fechaNacimiento);
+        sb.append(", estadoMascota=").append(estadoMascota);
+        sb.append(", propietario=").append(propietario);
+        sb.append('}');
+        return sb.toString();
     }
 }
